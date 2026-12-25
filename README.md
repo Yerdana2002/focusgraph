@@ -1,10 +1,17 @@
 # FocusGraph
 
-A local-first research and coding assistant built for deep focus across papers, technical docs, notebooks, and remote GPU clusters.
+## This is a vibecoded project created for fun. It may have some bugs and they will be fixed as time pasees. Nonetheless, I will keep working on it and hopefully it provides some utility.
 
-- **Continuous Master Graph + 90m/10m Focus Cadence**: Maintain one living multi-week task DAG with user-devoted vs. actual elapsed time. Mid-block captures (`1–5` importance) buffer silently with temporal provenance so the active graph never distracts you until your 10-minute reflection window (or early unlock).
-- **Targeted Section Skimmer (PDFs + Web Docs)**: Parses headings, pages, and `#anchors` from local/arXiv PDFs (`PyMuPDF`) and technical documentation (PyTorch, NumPy, MONAI, tutorials) to highlight **Must-Read** sections matching your open questions and next tree steps vs. **Safe to Skip**.
-- **Local-First & Agent-Ready**: Stored in SQLite + plain Markdown/JSON (`~/.adhd-planner/`), exposed via MCP (Antigravity, Claude Code, Codex), local REST/WebSocket API, Chrome MV3 extension, and manual on-demand SLURM/SSH sync (`<= 3` fixed files on the cluster, zero temp files).
+## So what is it?
+
+It is a harness around local coding agents such as Antigravity, Claude Code, Codex that helps you take notes, plan, and track your progress when working with codebases, personal projects, research papers, and so on. It can be had as an extension on Chrome, or you may also interact using Antigravity/Claude Code extensions in VS Cdoe especially if you are connecting to GPU clusters via SSH. One benefit is that it syncs your information across use cases, and your personal computer is where your information is stored. 
+
+## Motivation behind this tool
+Folks with ADHD will relate to this, when reading a research paper, or looking up a pytorch function can lead to a rabbit hole of knowledge discovery without your actual work getting done. On top of that, switching tabs and writing things down in obsidian was also not an optimal solution. So I wanted to build a harness around agents where I can define what I want to work on, as well as my long term goals, and work in 90 minute sessions with 10 minute breaks. During those sessions, if an aha moment came up, or if I wanted to add some paper to read later list without getting distracted, this tool would come in handy. As a main benefit though, I wanted to go back and reflect on chain of thoughts that led to some discovery, so this tool enables that. Specifically, it builds a personal working knowledge graph where you can visualize your working patterns, and it also can relate a new piece of information you found with an old question that it can answer. Getting a bit sidetracked, I understood the concept of identifying an axe over your head and finishing those tasks since they act as mental blocks for other tasks, and keeping them in your working memory leaves little room for other tasks. Therefore, this tool provides an object permanence in a form of a visual graph with beginning and an endpoint, and hopefully neurodivergent folks can stay on track. 
+
+- Maintain one living multi-week task DAG with user-devoted vs. actual elapsed time. Mid-block captures (`1–5` importance) buffer silently with temporal provenance so the active graph never distracts you until your 10-minute reflection window (or early unlock).
+- Parses headings, pages, and `#anchors` from local/arXiv PDFs (`PyMuPDF`) and technical documentation (PyTorch, NumPy, MONAI, tutorials) to highlight **Must-Read** sections matching your open questions and next tree steps vs.
+- Stores in SQLite + plain Markdown/JSON (`~/.adhd-planner/`), exposes via MCP (Antigravity, Claude Code, Codex), local REST/WebSocket API, Chrome MV3 extension, and manual on-demand SLURM/SSH sync. It works with clusters where file limits exists, so it doesn't create ton of temporary files. 
 
 See [BLUEPRINT.md](BLUEPRINT.md) for full architecture and schema details.
 
