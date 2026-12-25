@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "FocusGraph — ADHD Research & Coding Copilot",
+  "version": "0.1.0",
+  "description": "Zero-distraction 90m focus capture, Continuous Master Graph, PDF/Web-Doc section skimmer, and manual SLURM HPC sync.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "sidePanel",
+    "storage",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:7420/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "FocusGraph Quick Capture"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "mac": "Command+Shift+Y"
+      },
+      "description": "Open FocusGraph Quick Capture Popup"
+    }
+  }
+}

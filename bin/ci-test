@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT_DIR"
+
+echo "==> [1/3] Building Chrome Extension MV3 + Web Dashboard (tsc && vite build)"
+npm --prefix extension run build
+
+echo "==> [2/3] Running Chrome Extension & Frontend Tests (node --test)"
+npm --prefix extension test
+
+echo "==> [3/3] Running Zero-Mock Backend, Skimmer, API/WS, CLI, MCP, and SLURM HPC Suites (pytest)"
+.venv/bin/pytest -v
+
+echo "==> ALL CI/CD CHECKS PASSED!"
